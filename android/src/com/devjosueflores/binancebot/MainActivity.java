@@ -1128,6 +1128,8 @@ public class MainActivity extends Activity {
             for (int i = 0; i <= 3; i++) {
                 float y = padT + h * i / 3f;
                 cv.drawLine(padL, y, padL + w, y, grid);
+                float x = padL + w * i / 3f;
+                cv.drawLine(x, padT, x, padT + h, grid);
             }
 
             Paint text = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -1160,11 +1162,18 @@ public class MainActivity extends Activity {
             for (double v : data) { mn = Math.min(mn, v); mx = Math.max(mx, v); }
             if (mx - mn < 1e-9) { mx += 1; mn -= 1; }
             Path path = new Path();
-            float lastX = 0, lastY = 0;
+            float lastX = 0, lastY = 0, prevX = 0, prevY = 0;
             for (int i = 0; i < data.size(); i++) {
                 float x = padL + w * i / (data.size() - 1);
                 float y = (float) (padT + h - (data.get(i) - mn) / (mx - mn) * h);
-                if (i == 0) path.moveTo(x, y); else path.lineTo(x, y);
+                if (i == 0) {
+                    path.moveTo(x, y);
+                } else if (i == data.size() - 1) {
+                    path.quadTo(prevX, prevY, x, y);
+                } else {
+                    path.quadTo(prevX, prevY, (prevX + x) / 2f, (prevY + y) / 2f);
+                }
+                prevX = x; prevY = y;
                 lastX = x;
                 lastY = y;
             }
@@ -1189,6 +1198,16 @@ public class MainActivity extends Activity {
             if (dashed) line.setPathEffect(new DashPathEffect(new float[]{dp(6), dp(5)}, 0));
             cv.drawPath(path, line);
 
+            if (fill) {
+                double phase = (Math.sin(System.currentTimeMillis() / 280.0) + 1) / 2;
+                Paint ring = new Paint(Paint.ANTI_ALIAS_FLAG);
+                ring.setStyle(Paint.Style.STROKE);
+                ring.setStrokeWidth(dp(1.5f));
+                ring.setColor(Color.argb((int) (170 * (1 - phase) + 40),
+                        Color.red(color), Color.green(color), Color.blue(color)));
+                cv.drawCircle(lastX, lastY, (float) (dp(7) + dp(6) * phase), ring);
+                postInvalidateDelayed(80);
+            }
             Paint dot = new Paint(Paint.ANTI_ALIAS_FLAG);
             dot.setColor(color);
             cv.drawCircle(lastX, lastY, dp(4), dot);

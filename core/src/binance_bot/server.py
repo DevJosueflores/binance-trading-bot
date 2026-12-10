@@ -290,7 +290,8 @@ function drawChart(chart){
   x.clearRect(0,0,W,H);
   const pad=18;
   x.strokeStyle=grid;x.lineWidth=1;
-  for(let i=1;i<4;i++){x.beginPath();x.moveTo(pad,H*i/4);x.lineTo(W-pad,H*i/4);x.stroke();}
+  for(let i=1;i<4;i++){x.beginPath();x.moveTo(pad,H*i/4);x.lineTo(W-pad,H*i/4);x.stroke();
+   x.beginPath();x.moveTo(W*i/4,pad);x.lineTo(W*i/4,H-pad);x.stroke();}
   const upto=Math.max(2,Math.ceil(pts.length*t));
   function line(key,color,dash,fill){
    const vals=pts.map(p=>p[key]).filter(v=>v>0);
@@ -300,22 +301,29 @@ function drawChart(chart){
     return [pad+(W-2*pad)*(pts.length===1?0:i/(pts.length-1)),
             H-pad-(H-2*pad)*((p[key]-lo)/(hi-lo))];};
    x.strokeStyle=color;x.lineWidth=3;x.lineJoin='round';x.setLineDash(dash||[]);
-   x.beginPath();let started=false,last=null;
+   x.beginPath();let started=false,last=null,prev=null;
    for(let i=0;i<Math.min(upto,pts.length);i++){
     if(!(pts[i][key]>0))continue;const[px,py]=xy(i);
-    started?x.lineTo(px,py):x.moveTo(px,py);started=true;last=[px,py];}
+    if(!started){x.moveTo(px,py);started=true;}
+    else if(i===Math.min(upto,pts.length)-1){x.quadraticCurveTo(prev[0],prev[1],px,py);}
+    else{x.quadraticCurveTo(prev[0],prev[1],(prev[0]+px)/2,(prev[1]+py)/2);}
+    prev=[px,py];last=[px,py];}
    x.stroke();x.setLineDash([]);
    if(fill&&last){const g=x.createLinearGradient(0,0,0,H);
     g.addColorStop(0,pnl<0?'rgba(246,70,93,.28)':'rgba(16,185,129,.30)');
     g.addColorStop(1,'rgba(16,185,129,0)');
     x.lineTo(last[0],H-pad);x.lineTo(pad,H-pad);x.closePath();
     x.fillStyle=g;x.fill();
-    x.beginPath();x.arc(last[0],last[1],5+Math.sin(Date.now()/220)*1.4,0,7);
-    x.fillStyle=color;x.fill();}
+    const phase=(Math.sin(Date.now()/280)+1)/2;
+    x.beginPath();x.arc(last[0],last[1],8+6*phase,0,7);
+    x.strokeStyle=pnl<0?'rgba(246,70,93,'+(0.7*(1-phase)+0.15)+')':'rgba(16,185,129,'+(0.7*(1-phase)+0.15)+')';
+    x.lineWidth=2;x.stroke();
+    x.beginPath();x.arc(last[0],last[1],5,0,7);
+    x.fillStyle=color;x.fill();x.lineWidth=2;x.strokeStyle='#fff';x.stroke();}
   }
   line('price',platinum,[6,5],false);
   line('equity',equityColor,null,true);
-  if(t<1)animId=requestAnimationFrame(()=>frame(Math.min(1,t+0.045)));
+  animId=requestAnimationFrame(()=>frame(Math.min(1,t+0.045)));
  }
  if(animId)cancelAnimationFrame(animId);
  frame(pts.length>2?0.08:1);

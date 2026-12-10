@@ -275,10 +275,29 @@ struct ContentView: View {
                             .foregroundStyle(bot.pnl >= 0 ? palette.emerald : palette.danger)
                             .lineStyle(StrokeStyle(lineWidth: 2.5))
                             .interpolationMethod(.catmullRom)
+                            if let last = bot.points.last {
+                                PointMark(x: .value("Hora", last.date),
+                                          y: .value(chartMetric == "preco" ? "Preço" : "Patrimônio",
+                                                    chartMetric == "preco" ? last.price : last.equity))
+                                .foregroundStyle(bot.pnl >= 0 ? palette.emerald : palette.danger)
+                                .symbolSize(90)
+                            }
                         }
                         .frame(height: 230)
-                        .chartXAxis { AxisMarks(values: .automatic(desiredCount: 4)) }
-                        .chartYAxis { AxisMarks(position: .leading) }
+                        .chartXAxis {
+                            AxisMarks(values: .automatic(desiredCount: 4)) {
+                                AxisGridLine()
+                                AxisTick()
+                                AxisValueLabel()
+                            }
+                        }
+                        .chartYAxis {
+                            AxisMarks(position: .leading) {
+                                AxisGridLine()
+                                AxisTick()
+                                AxisValueLabel()
+                            }
+                        }
                     } else {
                         VStack(spacing: 8) {
                             Image(systemName: "chart.line.uptrend.xyaxis")

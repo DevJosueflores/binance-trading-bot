@@ -52,7 +52,11 @@ volátil demais ou o preço já esticou, ele **aguarda e explica o motivo**.
   stop loss, take profit, cooldown, perda diária e total máximas,
   drawdown máximo e kill switch.
 - **Mostrar o resultado** — exibe patrimônio, PnL, percentual alcançado,
-  progresso até a meta, gráfico ao vivo, posição atual e histórico.
+  progresso até a meta, gráfico ao vivo, posição atual e histórico. O
+  gráfico é o mesmo em todo lugar — Android, iOS e terminal seguem o
+  estilo do loop de apresentação (linha esmeralda suavizada, área menta,
+  grade leve e ponto ao vivo pulsante); padrão em
+  [`docs/CHART_STYLE.md`](docs/CHART_STYLE.md).
 - **Permitir configuração** — arrancada, objetivo, limites de perda e
   drawdown podem ser ajustados nas telas de opções.
 - **Testar antes de confiar** — o core Python inclui backtest offline,

@@ -4,7 +4,7 @@
 
 # Binance Trading Bot
 
-**Android · iOS · Terminal/CLI · Python core — paper trading com leitura de gráfico explicável**
+**Exclusivo para Binance Spot · Android · iOS · Terminal/CLI · Python core — paper trading com leitura de gráfico explicável**
 
 [![CI](https://github.com/DevJosueflores/binance-trading-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/DevJosueflores/binance-trading-bot/actions/workflows/ci.yml)
 ![Paper first](https://img.shields.io/badge/modo-paper%20(simula%C3%A7%C3%A3o)-10b981)
@@ -22,7 +22,8 @@
 ## Que tipo de trader ele é
 
 Ele é um **trader Spot intraday de tendência e confluência, seletivo e
-defensivo**. Não opera por impulso, não usa alavancagem, não faz martingale
+defensivo, feito exclusivamente para a Binance** — dados, pares e API são
+da Binance Spot; não é um bot multi-exchange. Não opera por impulso, não usa alavancagem, não faz martingale
 e não tenta acertar cada movimento do gráfico. A função dele é esperar uma
 oportunidade com contexto favorável, entrar com plano definido e sair quando
 o plano é invalidado, o alvo é atingido ou uma trava de risco dispara.
@@ -175,11 +176,32 @@ a parte de chaves e permissões está em
 - Backtest e simulação não preveem resultado futuro. Cripto é volátil;
   você pode perder dinheiro operando de verdade em qualquer plataforma.
 
-## Contribuir
+## Contribuir — portas abertas
 
-Issues e PRs são bem-vindos — veja [`CONTRIBUTING.md`](CONTRIBUTING.md).
-Mantenha o princípio do projeto: **real, não simulado disfarçado**; paper
-primeiro; nada de promessa de lucro.
+O projeto está **aberto a contribuidores**. Você não precisa de autorização
+prévia para fazer fork, pegar uma issue aberta e abrir um PR. As
+oportunidades atuais estão nas issues
+[`help wanted`](https://github.com/DevJosueflores/binance-trading-bot/labels/help%20wanted):
+
+- [#1 Indicadores explicáveis novos no core Python](https://github.com/DevJosueflores/binance-trading-bot/issues/1)
+- [#2 Acessibilidade e localização Android/iOS](https://github.com/DevJosueflores/binance-trading-bot/issues/2)
+- [#3 Testes da tela desktop e da CLI](https://github.com/DevJosueflores/binance-trading-bot/issues/3) — boa primeira issue
+- [#4 Backtest com dados históricos reais da Binance](https://github.com/DevJosueflores/binance-trading-bot/issues/4)
+- [#5 Alertas e relatório da sessão](https://github.com/DevJosueflores/binance-trading-bot/issues/5)
+- [#6 Gráfico com candles e indicadores nos apps](https://github.com/DevJosueflores/binance-trading-bot/issues/6)
+- [#7 Revisão de segurança da API key e dos gates](https://github.com/DevJosueflores/binance-trading-bot/issues/7)
+- [#8 Guia de primeiros passos e tradução](https://github.com/DevJosueflores/binance-trading-bot/issues/8) — boa primeira issue
+- [#9 Testes automatizados Android/iOS e CI mobile](https://github.com/DevJosueflores/binance-trading-bot/issues/9)
+
+Também dá para propor ideias novas em
+[Discussions](https://github.com/DevJosueflores/binance-trading-bot/discussions)
+ou abrir uma issue. Veja o passo a passo em
+[`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+Regras da casa: **exclusivo para Binance Spot**; **real, não simulado
+disfarçado**; paper primeiro; nada de promessa de lucro; segredo nunca no
+código, issue ou PR. Todo merge passa por revisão de mérito, testes
+rigorosos e aprovação final do mantenedor.
 
 ---
 

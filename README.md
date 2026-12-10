@@ -10,7 +10,7 @@
 ![Paper first](https://img.shields.io/badge/modo-paper%20(simula%C3%A7%C3%A3o)-10b981)
 ![Sem ordem real](https://img.shields.io/badge/ordem%20real-bloqueada-334155)
 
-<img src="docs/assets/terminal-loop.gif" width="860" alt="Loop da tela de computador do bot aberta pelo terminal">
+<img src="docs/assets/terminal-chart-loop.gif" width="860" alt="Loop da tela de computador do bot aberta pelo terminal, com o gráfico ao vivo subindo e descendo">
 
 </div>
 

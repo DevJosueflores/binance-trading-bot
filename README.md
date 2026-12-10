@@ -144,6 +144,12 @@ export BINANCE_API_SECRET="..."   # nunca commite, nunca cole em chat
 
 ## Android
 
+**Baixar o APK pronto:**
+[`downloads/binance-trading-bot.apk`](downloads/binance-trading-bot.apk)
+(também na [release v0.1.0](https://github.com/DevJosueflores/binance-trading-bot/releases/tag/v0.1.0)).
+
+Para compilar do código:
+
 ```bash
 cd android
 ./build.sh    # gera o APK (aapt2 -> javac -> d8 -> zipalign -> apksigner)
@@ -153,6 +159,10 @@ Instale o APK gerado no celular Android (permita instalar de fonte
 desconhecida se o sistema pedir). Requer Android SDK local para compilar.
 
 ## iOS
+
+**Baixar o projeto iOS pronto:**
+[`downloads/binance-trading-bot-ios.zip`](downloads/binance-trading-bot-ios.zip)
+(também na [release v0.1.0](https://github.com/DevJosueflores/binance-trading-bot/releases/tag/v0.1.0)).
 
 Abra `ios/BinanceTradingBot.xcodeproj` no Xcode (Mac), selecione seu Apple ID
 em *Signing & Capabilities* e rode no iPhone. Por regra da Apple, não existe

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+data/
+build/
+*.apk
+*.idsig
+debug.keystore
+.DS_Store
+xcuserdata/
+DerivedData/

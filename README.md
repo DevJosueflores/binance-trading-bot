@@ -19,6 +19,46 @@
 > é só por **API key Spot sem permissão de saque**, e o teste de conexão é
 > somente leitura. Não há promessa de lucro — trading envolve risco de perda.
 
+## Que tipo de trader ele é
+
+Ele é um **trader Spot intraday de tendência e confluência, seletivo e
+defensivo**. Não opera por impulso, não usa alavancagem, não faz martingale
+e não tenta acertar cada movimento do gráfico. A função dele é esperar uma
+oportunidade com contexto favorável, entrar com plano definido e sair quando
+o plano é invalidado, o alvo é atingido ou uma trava de risco dispara.
+
+Na prática, ele combina estrutura de mercado (HH/HL contra LH/LL),
+suporte e resistência, EMA 9/21/50, força da tendência, RSI, MACD, volume,
+volatilidade e um timeframe maior como filtro. Só considera entrada quando
+esses sinais apontam na mesma direção, o score de confluência atinge o
+mínimo e a relação risco/retorno compensa. Se o cenário está fraco, lateral,
+volátil demais ou o preço já esticou, ele **aguarda e explica o motivo**.
+
+## Funções do bot
+
+- **Ler o mercado** — acompanha candles e preço do par configurado
+  (padrão BTCUSDT) e identifica tendência, estrutura, suporte, resistência,
+  momentum, volume e regime de volatilidade.
+- **Decidir sozinho** — classifica o momento como comprar, vender ou
+  aguardar, com score de confluência e motivos visíveis para cada decisão.
+- **Planejar a operação** — define entrada, stop de invalidação, alvo e
+  relação risco/retorno antes de abrir uma posição em paper.
+- **Controlar compra e venda** — abre e encerra a posição simulada quando
+  as regras de entrada e saída são atendidas, sem ordem manual.
+- **Trabalhar por meta** — recebe o valor de arrancada e o valor objetivo;
+  ao atingir o objetivo, encerra a posição simulada e para.
+- **Proteger o capital** — aplica teto por posição, risco por operação,
+  stop loss, take profit, cooldown, perda diária e total máximas,
+  drawdown máximo e kill switch.
+- **Mostrar o resultado** — exibe patrimônio, PnL, percentual alcançado,
+  progresso até a meta, gráfico ao vivo, posição atual e histórico.
+- **Permitir configuração** — arrancada, objetivo, limites de perda e
+  drawdown podem ser ajustados nas telas de opções.
+- **Testar antes de confiar** — o core Python inclui backtest offline,
+  testes automatizados e teste de conexão somente leitura da API.
+- **Funcionar em várias telas** — Android, iOS e tela de computador pelo
+  terminal, com menus Início, Gráfico, Operar e Ajustes e temas Noite/Dia.
+
 ## O aplicativo
 
 Mesma estrutura nativa no Android e no iOS, com menus **Início · Gráfico ·
@@ -116,12 +156,14 @@ Store exigem o Apple Developer Program. Detalhes em `ios/INSTALL_IPHONE.md`.
 
 ## Como o bot decide
 
-Leitura de gráfico explicável, sem caixa-preta: estrutura de mercado,
-suporte/resistência, EMA 9/21/50, RSI e score de confluência. Cada decisão
-mostra os motivos; se não é hora de entrar, ele diz o que está esperando.
-Gestão de risco sempre ativa: teto por posição, stop loss, take profit,
-cooldown, perda diária/total, drawdown e kill switch. Detalhes em
-[`docs/STRATEGY.md`](docs/STRATEGY.md) e [`docs/SECURITY.md`](docs/SECURITY.md).
+A decisão é explicável, sem caixa-preta: cada sinal mostra os componentes
+que pesaram no score e, quando ele aguarda, o que ainda falta para entrar.
+A saída acontece por alvo, stop, perda de confluência, virada de estrutura,
+momentum extremo ou rejeição em resistência — sempre respeitando as travas
+de risco. A leitura completa, os critérios de entrada e saída e os limites
+honestos da estratégia estão em [`docs/STRATEGY.md`](docs/STRATEGY.md);
+a parte de chaves e permissões está em
+[`docs/SECURITY.md`](docs/SECURITY.md).
 
 ## Segurança e risco — leia
 
